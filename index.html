@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday bestie! 🎂</title>
+    
+    <!-- 🎵 BIRTHDAY MUSIC - HIDDEN AUDIO PLAYER -->
+    <audio id="birthdayMusic" loop preload="auto">
+        <!-- Replace with your birthday song MP3 file -->
+        <source src="audio.mp3.mp3" type="audio/MP3">
+        <!-- Fallback - free happy birthday sound -->
+        Your browser does not support the audio element.
+    </audio>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* 🎵 MUSIC CONTROL BUTTON */
+        .music-control {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            background: linear-gradient(45deg, #ff6b9d, #ff1493);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            box-shadow: 0 8px 25px rgba(255, 107, 157, 0.4);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .music-control:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 12px 35px rgba(255, 107, 157, 0.6);
+        }
+
+        .music-control.playing {
+            background: linear-gradient(45deg, #4caf50, #45a049);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 8px 25px rgba(76, 175, 80, 0.4); }
+            50% { box-shadow: 0 8px 25px rgba(76, 175, 80, 0.7); }
+            100% { box-shadow: 0 8px 25px rgba(76, 175, 80, 0.4); }
+        }
+
+        /* Hide audio player */
+        #birthdayMusic {
+            display: none;
+        }
+
+        .container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .birthday-img {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .password-section h1 {
+            font-size: 3em;
+            color: #ff6b9d;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .password-input {
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border: 3px solid #ff6b9d;
+            border-radius: 50px;
+            outline: none;
+            text-align: center;
+            transition: all 0.3s ease;
+            width: 250px;
+        }
+
+        .password-input:focus {
+            border-color: #ff1493;
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.4);
+        }
+
+        .enter-btn {
+            margin-top: 30px;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            background: linear-gradient(45deg, #ff6b9d, #ff1493);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.4);
+        }
+
+        .enter-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 107, 157, 0.6);
+        }
+
+        .gifts-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .gift-box {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(45deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 20px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.4s ease;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .gift-box:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+        }
+
+        .gift-box::before {
+            content: '🎁';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 4em;
+            z-index: 2;
+        }
+
+        .gift-box span {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #333;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .gift-page, .final-page {
+            display: none;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .quote {
+            font-size: 1.8em;
+            color: #ff6b9d;
+            margin: 30px 0;
+            font-style: italic;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .message {
+            font-size: 1.3em;
+            color: #333;
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .heart {
+            font-size: 3em;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.3); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.3); }
+            70% { transform: scale(1); }
+        }
+
+        .back-btn {
+            padding: 12px 30px;
+            background: #ff6b9d;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: #ff1493;
+            transform: translateY(-3px);
+        }
+
+        .gift-img {
+            width: 250px;
+            height: 250px;
+            border-radius: 20px;
+            margin: 20px auto;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        /* FINAL PAGE STYLES */
+        .final-page {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .party-popper {
+            position: absolute;
+            font-size: 5em;
+            animation: popperDance 2s infinite ease-in-out;
+        }
+
+        .party-popper.left {
+            left: 5%;
+            top: 15%;
+            animation-delay: 0s;
+        }
+
+        .party-popper.right {
+            right: 5%;
+            top: 15%;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes popperDance {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-20px) rotate(10deg); }
+            75% { transform: translateY(-10px) rotate(-5deg); }
+        }
+
+        .final-title {
+            font-size: 4em;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            0% { text-shadow: 0 0 20px #fff, 0 0 30px #ff6b9d; }
+            100% { text-shadow: 0 0 30px #fff, 0 0 50px #ff1493, 0 0 70px #ffd700; }
+        }
+
+        .final-subtitle {
+            font-size: 2.2em;
+            margin: 20px 0;
+            color: #ffd700;
+        }
+
+        .thank-you {
+            font-size: 1.5em;
+            margin: 40px 0;
+            line-height: 1.6;
+            max-width: 700px;
+        }
+
+        .celebration-emojis {
+            font-size: 4em;
+            margin: 30px 0;
+            animation: bounceCelebrate 1s infinite;
+        }
+
+        @keyframes bounceCelebrate {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        #giftsCounter {
+            margin-top: 30px;
+            font-size: 1.3em;
+            color: #ff6b9d;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .final-title { font-size: 2.5em; }
+            .final-subtitle { font-size: 1.6em; }
+            .party-popper { font-size: 3em; }
+            .music-control { 
+                top: 10px; 
+                right: 10px; 
+                padding: 10px 16px; 
+                font-size: 12px;
+            }
+        }
+
+        /* Confetti styles */
+        .confetti {
+            width: 12px;
+            height: 12px;
+            position: fixed;
+            top: -12px;
+            animation: confettiFall linear infinite;
+            z-index: 1000;
+        }
+
+        @keyframes confettiFall {
+            to { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 🎵 MUSIC CONTROL BUTTON -->
+    <button class="music-control" id="musicToggle">
+        🎵 Play Birthday Song
+    </button>
+
+    <!-- PASSWORD PAGE -->
+    <div id="passwordPage" class="container">
+        <img src="password page.jpg" alt="Birthday" class="birthday-img">
+        <h1>🎂 Birthday Surprise! 🎂</h1>
+        <p style="font-size: 1.3em; color: #666; margin-bottom: 30px;">Enter your DOB (DDMMYYYY):</p>
+        <input type="password" id="passwordInput" class="password-input" placeholder="DDMMYYYY" maxlength="8">
+        <br><br>
+        <button onclick="checkPassword()" class="enter-btn">✨ Unlock Gifts ✨</button>
+    </div>
+
+    <!-- GIFTS PAGE -->
+    <div id="giftsPage" class="container" style="display: none;">
+        <h1 style="font-size: 3em; color: #ff6b9d; margin-bottom: 20px;">Pick Your Gifts! 💝</h1>
+        <div class="gifts-container">
+            <div class="gift-box" onclick="openGift(1)"><span>Gift 1</span></div>
+            <div class="gift-box" onclick="openGift(2)"><span>Gift 2</span></div>
+            <div class="gift-box" onclick="openGift(3)"><span>Gift 3</span></div>
+        </div>
+        <div id="giftsCounter">📦 Gifts opened: 0/3</div>
+    </div>
+
+    <!-- GIFT PAGES -->
+    <div id="gift1" class="container gift-page">
+        <img src="gift1.jpg" alt="Gift 1" class="gift-img">
+        <div class="quote">"A friend is someone who knows all about you and still loves you."</div>
+        <div class="message">You've been my sunshine through every storm. Happy Birthday bestie! 🥰</div>
+        <div class="heart">💖</div>
+        <button class="back-btn" onclick="backToGifts()">← More Gifts</button>
+    </div>
+
+    <div id="gift2" class="container gift-page">
+        <img src="Screenshot 2026-04-24 194505.png" alt="Gift 2" class="gift-img">
+        <div class="quote">"Good friends are like stars - always there."</div>
+        <div class="message">Every moment with you is a memory worth cherishing! Shine bright! ✨</div>
+        <div class="heart">💕</div>
+        <button class="back-btn" onclick="backToGifts()">← More Gifts</button>
+    </div>
+
+    <div id="gift3" class="container gift-page">
+        <img src="gift3.png" alt="Gift 3" class="gift-img">
+        <div class="quote">"Count your life by smiles, not tears."</div>
+        <div class="message">Love you to the moon and back! Happy Birthday! 🌙💫</div>
+        <div class="heart">💗</div>
+        <button class="back-btn" onclick="backToGifts()">← More Gifts</button>
+    </div>
+
+    <!-- FINAL BIRTHDAY PAGE -->
+    <div id="finalPage" class="final-page container">
+        <div class="party-popper left">🎉</div>
+        <div class="party-popper right">🎉</div>
+        
+        <h1 class="final-title">Happy Birthday <br><span style="color: #ffd700; font-size: 0.6em;">My Cute Little Dumb Ass</span></h1>
+        
+        <div class="final-subtitle">Have a BEAUTIFUL Day! 🌸💖</div>
+        
+        <div class="thank-you">
+            <strong>Thank you for being the BEST PART of my life! 💝</strong><br><br>
+            Here's to many more years of laughter, love, and unforgettable memories together! 🥂✨
+        </div>
+        
+        <div class="celebration-emojis">🎈🎁🎂🥳🎊🎈</div>
+        
+        <button onclick="restart()" class="back-btn" style="background: #ffd700; color: #333; font-weight: bold; font-size: 1.2em;">🎉 Start Again 🎉</button>
+    </div>
+
+    <script>
+        // 🎵 BIRTHDAY MUSIC CONTROLLER - FIXED
+        const audio = document.getElementById('birthdayMusic');
+        const musicToggle = document.getElementById('musicToggle');
+        let isPlaying = false;
+    
+        function toggleMusic() {
+            if (isPlaying) {
+                audio.pause();
+                musicToggle.innerHTML = '🎵 Play Birthday Song';
+                musicToggle.classList.remove('playing');
+                isPlaying = false;
+            } else {
+                audio.play();
+                musicToggle.innerHTML = '🎵 Stop Music <span style="font-size:12px;">🔊</span>';
+                musicToggle.classList.add('playing');
+                isPlaying = true;
+            }
+        }
+    
+        musicToggle.addEventListener('click', toggleMusic);
+    
+        // Auto-play attempt
+        audio.play().then(() => {
+            musicToggle.innerHTML = '🎵 Stop Music <span style="font-size:12px;">🔊</span>';
+            musicToggle.classList.add('playing');
+            isPlaying = true;
+        }).catch(() => {
+            musicToggle.innerHTML = '🎵 Tap to Play Birthday Song ✨';
+        });
+    
+        // Resume on tab focus
+        document.addEventListener('visibilitychange', function() {
+            if (!document.hidden && isPlaying) {
+                audio.play();
+            }
+        });
+    
+        // ORIGINAL PAGE LOGIC - UNCHANGED
+        let giftsOpened = 0;
+        const PASSWORD = '30042009';
+    
+        function hideAllPages() {
+            document.getElementById('passwordPage').style.display = 'none';
+            document.getElementById('giftsPage').style.display = 'none';
+            document.getElementById('gift1').style.display = 'none';
+            document.getElementById('gift2').style.display = 'none';
+            document.getElementById('gift3').style.display = 'none';
+            document.getElementById('finalPage').style.display = 'none';
+        }
+    
+        function checkPassword() {
+            const input = document.getElementById('passwordInput').value.trim();
+            if (input === PASSWORD) {
+                hideAllPages();
+                document.getElementById('giftsPage').style.display = 'flex';
+            } else {
+                alert('❌ Wrong date! Try again 💕');
+                document.getElementById('passwordInput').value = '';
+            }
+        }
+    
+        function openGift(num) {
+            giftsOpened++;
+            updateCounter();
+            hideAllPages();
+            document.getElementById('gift' + num).style.display = 'flex';
+        }
+    
+        function backToGifts() {
+            if (giftsOpened >= 3) {
+                showFinalPage();
+            } else {
+                hideAllPages();
+                document.getElementById('giftsPage').style.display = 'flex';
+            }
+        }
+    
+        function updateCounter() {
+            document.getElementById('giftsCounter').textContent = `📦 Gifts opened: ${giftsOpened}/3`;
+        }
+    
+        function showFinalPage() {
+            hideAllPages();
+            document.getElementById('finalPage').style.display = 'flex';
+            
+            // Confetti effect
+            for(let i = 0; i < 50; i++) {
+                setTimeout(() => createConfetti(), i * 50);
+            }
+        }
+    
+        function createConfetti() {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.position = 'fixed';
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.background = ['#ff6b9d', '#ffd700', '#ff1493', '#a8edea'][Math.floor(Math.random()*4)];
+            confetti.style.animationDuration = (Math.random()*3 + 2) + 's';
+            document.body.appendChild(confetti);
+            setTimeout(() => confetti.remove(), 5000);
+        }
+    
+        function restart() {
+            giftsOpened = 0;
+            document.getElementById('passwordInput').value = '';
+            hideAllPages();
+            document.getElementById('passwordPage').style.display = 'flex';
+            document.getElementById('passwordInput').focus();
+        }
+    
+        // Enter key support
+        document.getElementById('passwordInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') checkPassword();
+        });
+    
+        // Auto-focus password input
+        window.onload = function() {
+            document.getElementById('passwordInput').focus();
+        }
+    </script>
